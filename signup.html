@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareMind Sign Up</title>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS for utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bootstrap CSS for structure and components -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body style="font-family: 'Inter', sans-serif;">
+    <!-- Message Box Element -->
+    <div id="messageBox" role="alert"></div>
+
+    <!-- UPDATED: min-vh-screen replaced with min-vh-100 for reliable vertical centering -->
+    <div class="container d-flex align-items-center justify-content-center min-vh-100 p-3">
+        <div class="card p-5" style="max-width: 450px; width: 100%;">
+            <div class="text-center mb-5">
+                <i class="fas fa-brain fa-3x text-gradient mb-3"></i>
+                <h1 class="text-center fw-bold text-gradient">CareMind</h1>
+                <p class="text-center">Create your new account.</p>
+            </div>
+            <form id="signupForm">
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="fullName" placeholder="Full Name" required>
+                </div>
+                <div class="mb-3">
+                    <input type="email" class="form-control" id="email" placeholder="Email (e.g., user@caremind.com)" required>
+                </div>
+                <div class="mb-3">
+                    <input type="password" class="form-control" id="password" placeholder="Password" required>
+                </div>
+                <div class="mb-4">
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
+                </div>
+                <button type="submit" class="btn btn-klynn-primary w-100">Sign Up</button>
+            </form>
+            <div class="text-center mt-3">
+                <a href="login.html" class="text-decoration-none text-secondary fs-6">Already have an account? Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Placeholder for Canvas Environment variables (if this were to use Firebase)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+    </script>
+    <script>
+        /**
+         * Custom message box function (Replaces forbidden alert/confirm)
+         */
+        function showMessage(message, type = 'info', duration = 3000) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            
+            // Set border color based on message type
+            let color = '#007aff'; // Default/Success
+            if (type === 'error') {
+                color = '#dc3545'; // Error (Bootstrap danger color)
+            } else if (type === 'success') {
+                color = '#198754'; // Success (Bootstrap success color)
+            }
+            messageBox.style.borderColor = color;
+
+            messageBox.classList.add('show');
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, duration);
+        }
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const redirectDelay = 1500; // Delay for message visibility
+
+            // Basic validation
+            if (!fullName || !email || !password || !confirmPassword) {
+                showMessage("All fields are required.", 'error');
+                return;
+            }
+
+            // Password match check
+            if (password !== confirmPassword) {
+                showMessage("Passwords do not match.", 'error');
+                return;
+            }
+
+            // Simulate email format check (more detailed validation should be done server-side)
+            if (!email.includes('@') || !email.includes('.')) {
+                showMessage("Please enter a valid email address.", 'error');
+                return;
+            }
+
+            // --- SIMULATED SIGN UP SUCCESS ---
+            // In a real application, you would make a fetch request to a server here.
+            
+            // For the prototype, we simply show a success message and redirect.
+            showMessage(`Success! Account created for ${email}. Redirecting to login...`, 'success', 2000);
+            
+            // Redirect to login.html after the message has been displayed briefly
+            setTimeout(() => {
+                // Clear form data simulation (optional, just to show a fresh start)
+                document.getElementById('signupForm').reset(); 
+                window.location.href = "login.html";
+            }, redirectDelay);
+        });
+    </script>
+    <!-- Bootstrap JS (optional for simple forms but included for completeness) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

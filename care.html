@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareMind - Mental Health Care</title>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="images/caremind.jpg">
+    <!-- Bootstrap and Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Custom Sleek CSS for Apple-like Aesthetic and Animations -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Navigation Bar (Sleek Frosted Glass) -->
+    <nav class="navbar navbar-expand-lg navbar-klynn fixed-top shadow-sm">
+        <div class="container-fluid">
+            <!-- Navbar Brand: Applied text-gradient -->
+            <a class="navbar-brand fw-bold text-gradient" href="home.html">
+                <i class="fas fa-heartbeat me-2 text-danger"></i> CareMind
+            </a>
+            <button class="navbar-toggler neon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <!-- Corrected toggler icon -->
+                <span class="navbar-white toggler-icon">
+                    <i class="fas fa-bars" style="color: var(--primary-blue);"></i>
+                </span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="care.html"><i class="fas fa-heartbeat me-1"></i> Mental Care</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="supporthome.html"><i class="fas fa-users me-1"></i> Support Hub</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="chatbot.html"><i class="fas fa-atom me-1"></i> Alia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="training.html"><i class="fas fa-seedling me-1"></i> Training & Resources</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt me-1"></i> Log Out</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-5">
+        <!-- Main Title and Focus Card (Animated) -->
+        <header class="main-content-header">
+            <h2 class="mb-4 text-gradient pb-2 fw-bold">Your Mental Health Care Plan</h2>
+        </header>
+
+        <div class="row mb-5 main-content-header">
+            <div class="col-12">
+                <!-- Card: Used custom 'card' class for dark styling and hover effect -->
+                <div class="card shadow-lg p-3">
+                    <!-- Card Header: Applied text-gradient and feature-icon class -->
+                    <div class="card-header border-bottom pt-3 pb-2" style="border-color: var(--border-color) !important; background-color: transparent !important;">
+                        <i class="fas fa-clipboard-list me-2 feature-icon"></i> 
+                        <span class="text-gradient fw-bold">Current Focus</span>
+                    </div>
+                    
+                    <!-- List Group: Items styled for dark theme with hover -->
+                    <ul class="list-group list-group-flush mt-3">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <strong>Mindfulness:</strong> Complete 10 minutes of guided meditation.
+                            <!-- Badge colors updated for better visibility on dark background -->
+                            <span class="badge bg-warning text-dark rounded-pill">Due Today</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <strong>Journaling:</strong> Write about one positive experience from the day.
+                            <span class="badge bg-success rounded-pill">Completed</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <strong>Connection:</strong> Reach out to a friend or family member this week.
+                            <span class="badge bg-danger rounded-pill">Overdue</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="mb-4" style="color: var(--text-secondary);">Self-Care Resources</h3>
+        <div class="row g-4 mb-5">
+            
+            <!-- Resource Card 1 (Animated with Staggered Delay) -->
+            <div class="col-lg-4 col-md-6 resource-card-wrapper">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <!-- Icon uses feature-icon class for gradient/sleek styling -->
+                        <h5 class="card-title text-primary fw-bold"><i class="fas fa-music me-2 feature-icon"></i> Relaxation Audio</h5>
+                        <p class="card-text" style="color: var(--text-secondary);">Listen to calming nature sounds and gentle music to reduce stress.</p>
+                        <!-- Button: Used the custom sleek button style -->
+                        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" class="btn btn-klynn-primary btn-sm">Start Listening</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resource Card 2 (Animated with Staggered Delay) -->
+            <div class="col-lg-4 col-md-6 resource-card-wrapper">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <!-- Icon uses feature-icon class for gradient/sleek styling -->
+                        <h5 class="card-title text-primary fw-bold"><i class="fas fa-book-open me-2 feature-icon"></i> CBT Techniques Guide</h5>
+                        <p class="card-text" style="color: var(--text-secondary);">An introductory guide to Cognitive Behavioral Therapy exercises.</p>
+                        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" class="btn btn-klynn-primary btn-sm">Read Guide</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource Card 3 (Animated with Staggered Delay) -->
+            <div class="col-lg-4 col-md-6 resource-card-wrapper">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <!-- Icon uses feature-icon class for gradient/sleek styling -->
+                        <h5 class="card-title text-primary fw-bold"><i class="fas fa-video me-2 feature-icon"></i> Yoga for Beginners</h5>
+                        <p class="card-text" style="color: var(--text-secondary);">A 15-minute video series focusing on mindful movement and stretching.</p>
+                        <a href="#" class="btn btn-klynn-primary btn-sm">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- DOCTOR APPOINTMENT CARD (MOVED INSIDE <main> TAG) -->
+        <div class="row mb-5 resource-card-wrapper">
+            <div class="col-12">
+                <div class="card shadow-lg p-4">
+                    <div class="card-header border-bottom pt-3 pb-2 mb-3" style="border-color: var(--border-color) !important; background-color: transparent !important;">
+                        <i class="fas fa-calendar-alt me-2 feature-icon"></i>
+                        <span class="text-gradient fw-bold">Book a Consultation</span>
+                    </div>
+                    <div class="card-body pt-0">
+                        <!-- Form for Date, Time, and Submission -->
+                        <form>
+                            <!-- Doctor/Service Selection -->
+                            <div class="mb-3">
+                                <label for="doctorSelect" class="form-label fw-semibold" style="color: var(--text-secondary);">Select Service/Specialist</label>
+                                <select class="form-select" id="doctorSelect" required>
+                                    <option selected>Choose a specialist...</option>
+                                    <option value="psychologist">Clinical Psychologist</option>
+                                    <!--<option value="psychiatrist">Psychiatrist (Medication)</option> -->
+                                    <!--<option value="counselor">Certified Counselor</option> -->
+                                </select>
+                            </div>
+
+                            <!-- Date and Time Input (datetime-local) -->
+                            <div class="mb-4">
+                                <label for="appointmentDatetime" class="form-label fw-semibold" style="color: var(--text-secondary);">Preferred Date and Time</label>
+                                <input type="datetime-local" class="form-control" id="appointmentDatetime" required>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-klynn-primary w-100">
+                                <i class="fas fa-check-circle me-2"></i> Submit Appointment Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- END DOCTOR APPOINTMENT CARD -->
+    </main>
+
+    <!-- 4. Footer: Sleek dark theme footer -->
+    <footer class="text-center mt-5">
+        <div class="container">
+            <p class="mb-0 small">&copy; 2025 CareMind App. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS is the only script, as requested -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

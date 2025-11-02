@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareMind - Manage Patient Care Plan</title>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="images/caremind.jpg">
+    <!-- Bootstrap and Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Custom Sleek CSS for Apple-like Aesthetic (Consistent with Dashboard) -->
+    <link rel="stylesheet" href="doctor-style.css">
+</head>
+<body>
+
+    <!-- NAV BAR (Matches Dashboard) -->
+    <nav class="navbar navbar-expand-lg navbar-klynn sticky-top shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand text-gradient fw-bold" href="doctor-dashboard.html">
+                <i class="fas fa-heartbeat me-2 text-danger"></i> CareMind | Doctor Portal
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAdmin" aria-controls="navbarNavAdmin" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-white toggler-icon">
+                    <i class="fas fa-bars" style="color: var(--primary-blue);"></i>
+                </span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNavAdmin">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- Nav links automatically use the primary white color from style.css -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="doctor-dashboard.html"><i class="fas fa-tachometer-alt me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="doctor-careplan.html"><i class="fas fa-clipboard-list me-1"></i> Manage Care Plan</a>
+                    </li>
+                        <a class="nav-link" href="doctor-supporthome.html"><i class="fas fa-users me-1"></i> Support Hub</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="doctor-training.html"><i class="fas fa-video me-1"></i> Manage Training Resources</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt me-1"></i> Log Out</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <!-- Navbar text updated to text-secondary -->
+                    <span class="navbar-text me-3 text-secondary">
+                        Welcome, Dr. 
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-5 pt-4">
+        <!-- Header -->
+        <h2 class="mb-2 text-gradient pb-1">Manage Care Plan for Jane Doe</h2>
+        <p class="text-secondary mb-4">Patient ID: <span class="fw-bold">P-847321</span> | Status: <span class="text-warning">Needs Review</span></p>
+
+        <!-- Doctor's Current Focus / Notes Section -->
+        <div class="card shadow-lg mb-5 p-4">
+            <h4 class="mb-3 text-primary"><i class="fas fa-user-edit me-2"></i> Doctor's Current Focus & Notes</h4>
+            <div class="mb-3">
+                <label for="doctorFocus" class="form-label text-secondary small mb-1">Key Focus Area for the next 7 days</label>
+                <input type="text" id="doctorFocus" class="input-dark" placeholder="e.g., Increase social connection and track sleep patterns">
+            </div>
+            <div class="mb-3">
+                <label for="doctorNotes" class="form-label text-secondary small mb-1">Detailed Plan/Notes for Patient</label>
+                <textarea id="doctorNotes" class="textarea-dark" rows="4" placeholder="Encourage daily journaling to process emotions. Schedule a follow-up consultation in 10 days."></textarea>
+            </div>
+            <div class="d-flex justify-content-end">
+                <button class="btn btn-klynn-save"><i class="fas fa-save me-2"></i> Save and Publish Plan</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Self-Care Resources Assignment -->
+            <div class="col-lg-7">
+                <div class="card shadow-lg mb-5 p-4">
+                    <h4 class="mb-4 text-primary"><i class="fas fa-puzzle-piece me-2"></i> Assign Self-Care Resources</h4>
+                    <p class="text-secondary small">Select resources to add or remove from the patient's personalized care plan.</p>
+                    
+                    <div class="row g-3">
+                        <!-- Resource 1 -->
+                        <div class="col-md-6">
+                            <div class="resource-card">
+                                <h6 class="text-gradient"><i class="fas fa-music me-2"></i> Relaxation Audio</h6>
+                                <p class="small text-secondary mb-2">Guided meditation and calm sounds.</p>
+                                <button class="btn btn-sm btn-klynn-save" style="background: var(--gradient-start);">Remove</button>
+                            </div>
+                        </div>
+                        <!-- Resource 2 -->
+                        <div class="col-md-6">
+                            <div class="resource-card">
+                                <h6 class="text-gradient"><i class="fas fa-book-open me-2"></i> CBT Techniques Guide</h6>
+                                <p class="small text-secondary mb-2">Introductory guide to cognitive behavioral therapy exercises.</p>
+                                <button class="btn btn-sm btn-klynn-save" style="background: var(--gradient-start);">Remove</button>
+                            </div>
+                        </div>
+                        <!-- Resource 3 (New resource example) -->
+                        <div class="col-md-6">
+                            <div class="resource-card">
+                                <h6 class="text-primary"><i class="fas fa-video me-2"></i> Sleep Hygiene Video</h6>
+                                <p class="small text-secondary mb-2">Tips for better sleep habits.</p>
+                                <button class="btn btn-sm btn-klynn-primary">Add Resource</button>
+                            </div>
+                        </div>
+                        <!-- Resource 4 (New resource example) -->
+                        <div class="col-md-6">
+                            <div class="resource-card">
+                                <h6 class="text-primary"><i class="fas fa-pencil-alt me-2"></i> Mood Tracker Template</h6>
+                                <p class="small text-secondary mb-2">PDF template for daily mood logging.</p>
+                                <button class="btn btn-sm btn-klynn-primary">Add Resource</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Consultation Booking Notifications -->
+            <div class="col-lg-5">
+                <div class="card shadow-lg mb-5 p-4">
+                    <h4 class="mb-4 text-primary"><i class="fas fa-bell me-2"></i> Consultation Notifications</h4>
+                    
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center text-primary py-3">
+                            <div>
+                                <strong class="text-danger">Urgent Booking Request</strong>
+                                <div class="small text-secondary">Date: 2025-10-25 @ 10:00 AM</div>
+                            </div>
+                            <button class="btn btn-sm btn-klynn-save" style="background-color: #dc3545 !important;">Accept</button>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center text-primary py-3">
+                            <div>
+                                <strong class="text-warning">Follow-up Needed</strong>
+                                <div class="small text-secondary">Jane requested a 15-min call.</div>
+                            </div>
+                            <button class="btn btn-sm btn-klynn-primary">Respond</button>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center text-primary py-3">
+                            <div>
+                                <strong class="text-primary">New Message</strong>
+                                <div class="small text-secondary">Patient reported good progress on journaling.</div>
+                            </div>
+                            <button class="btn btn-sm btn-klynn-primary">View Message</button>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5">
+        <div class="container">
+            <p class="mb-0 small text-secondary">&copy; 2025 CareMind App. Doctor Portal.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

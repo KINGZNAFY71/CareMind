@@ -1,0 +1,433 @@
+/* --- KLynn-Inspired Dark Theme Styling --- */
+
+/* Color Palette: Dark Background, Neon/Gradient Text */
+:root {
+    /* --- GENERAL THEME COLORS (Primary) --- */
+    --klynn-dark-bg: #0A0A0A; /* Deep, primary dark background */
+    --klynn-card-bg: #1C1C1E; /* Slightly lighter dark for cards/sections */
+    --klynn-text-primary: #FFFFFF;
+    --klynn-text-secondary: #AAAAAA;
+
+    /* --- GENERAL GRADIENT/NEON COLORS --- */
+    --klynn-gradient-start: #785AFA; /* Purple */
+    --klynn-gradient-end: #00D0FF; /* Bright Blue/Cyan */
+
+    /* --- ADMIN DASHBOARD SPECIFIC COLORS (Apple-like Aesthetic) --- */
+    --primary-blue: #007aff; /* Used for links/active states (matches inline --primary-blue) */
+    --admin-dark-bg: #0a0a0c; /* Admin Body Background (from inline --dark-bg) */
+    --admin-card-bg: rgba(20, 20, 25, 0.8); /* Card background (matches inline --card-bg) */
+    --admin-border-color: #2c2c34; /* Border color (matches inline --border-color) */
+    --admin-gradient-start: #007aff; /* Overrides for dashboard gradient (matches inline --gradient-start) */
+    --admin-gradient-end: #5856d6; /* (matches inline --gradient-end) */
+    --input-bg: rgba(30, 30, 35, 0.8); /* Input background (matches inline --input-bg) */
+    --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.3); /* Subtle shadow (matches inline --shadow-subtle) */
+    --admin-shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.6); /* Admin hover shadow (from inline --shadow-hover) */
+
+    /* Generic variables now used by admin-status.html components */
+    --dark-bg: #0a0a0c; 
+    --card-bg: rgba(20, 20, 25, 0.8); 
+    --border-color: #2c2c34; 
+    --gradient-start: #007aff;
+    --gradient-end: #5856d6; 
+    --text-primary: #ffffff;
+    --text-secondary: #a9a9b3;
+
+    --border-radius-large: 15px;
+    --border-radius-medium: 10px;
+    
+    --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.6); 
+}
+
+/* Base Body Style - Uses the new generic Admin variables as a primary source */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* Fallback to klynn if generic admin vars are not set */
+    background-color: var(--dark-bg, var(--klynn-dark-bg)); 
+    color: var(--text-primary, var(--klynn-text-primary)); 
+    line-height: 1.6;
+    min-height: 100vh; 
+    overflow-x: hidden; 
+    padding-top: 0px;
+}
+
+/* Typography Enhancements */
+h1, h2, h3, h4, .display-4 {
+    font-weight: 700;
+}
+
+/* Utility to apply the neon gradient to text */
+.text-gradient {
+    /* Uses the generic gradient variables now defined in :root */
+    background: linear-gradient(90deg, var(--gradient-start, var(--admin-gradient-start)), var(--gradient-end, var(--admin-gradient-end)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+/* --- Shared UI Elements (Generous Rounding) --- */
+.card, .form-control {
+    border-radius: var(--border-radius-medium);
+    border: none;
+    background-color: var(--klynn-card-bg);
+    color: var(--klynn-text-primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Placeholder Text Color for Dark Theme */
+.form-control::placeholder { 
+  color: var(--klynn-text-secondary); 
+  opacity: 1; 
+}
+.form-control::-webkit-input-placeholder { 
+  color: var(--klynn-text-secondary);
+}
+.form-control:-ms-input-placeholder { 
+  color: var(--klynn-text-secondary);
+}
+.form-control::-ms-input-placeholder { 
+  color: var(--klynn-text-secondary);
+}
+
+/* High-Contrast Button (Sign In/General) */
+.btn-klynn-primary {
+    background-color: var(--klynn-dark-bg) !important;
+    border: 2px solid var(--klynn-gradient-end); 
+    color: var(--klynn-text-primary) !important;
+    font-weight: 600;
+    padding: 0.8rem 2rem;
+    border-radius: 50px; 
+    box-shadow: 0 0 15px rgba(0, 208, 255, 0.5); 
+    transition: all 0.3s ease;
+}
+.btn-klynn-primary:hover {
+    background-color: #1A1A1A !important;
+    box-shadow: 0 0 25px rgba(0, 208, 255, 0.8);
+    transform: translateY(-2px);
+}
+
+/* Input Fields */
+.form-control {
+    background-color: #2D2D30;
+    border: 1px solid #4D4D4D;
+    color: var(--klynn-text-primary);
+}
+
+.form-control:focus {
+    border-color: var(--klynn-gradient-end);
+    box-shadow: 0 0 0 0.2rem rgba(0, 208, 255, 0.3);
+}
+
+/* Custom Button Style (Gradient - Moved from inline CSS) */
+.btn-klynn-gradient {
+    background: linear-gradient(45deg, var(--admin-gradient-start, var(--klynn-gradient-start)), var(--admin-gradient-end, var(--klynn-gradient-end)));
+    border: none;
+    color: var(--klynn-text-primary);
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+    box-shadow: 0 4px 10px rgba(0, 122, 255, 0.3);
+}
+.btn-klynn-gradient:hover {
+    opacity: 0.95;
+    transform: scale(1.02);
+    box-shadow: 0 6px 15px rgba(0, 122, 255, 0.5);
+    color: var(--klynn-text-primary);
+}
+
+/* Neon Button Style (Moved from inline CSS) */
+.neon-btn {
+    border: 1px solid var(--primary-blue);
+    box-shadow: 0 0 5px rgba(0, 122, 255, 0.5);
+}
+.neon-btn:focus, .neon-btn:hover {
+    box-shadow: 0 0 10px rgba(0, 122, 255, 0.8);
+}
+
+
+/* --- Section Styling --- */
+.klynn-section {
+    padding: 6rem 0;
+}
+
+/* Footer (Darkest Black) */
+footer {
+    background-color: #000000 !important;
+    color: var(--klynn-text-secondary);
+    padding: 3rem 0;
+}
+footer a {
+    color: var(--klynn-text-secondary);
+    text-decoration: none;
+}
+footer a:hover {
+    color: var(--klynn-gradient-end);
+}
+
+/* --- Navigation Bar (Slightly Transparent Dark) --- */
+.navbar-klynn {
+    /* Using admin-specific colors for the navbar on the dashboard, blending general and admin variables */
+    background-color: rgba(10, 10, 12, 0.9) !important; 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid var(--border-color); /* Uses generic border-color now */
+}
+.navbar-toggler {
+    border-color: var(--border-color); /* Uses generic border-color now */
+    padding: 0.5rem;
+}
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 122, 255, 0.25);
+}
+.navbar-toggler .fas {
+    color: var(--primary-blue);
+}
+.navbar-klynn .navbar-brand,
+.navbar-klynn .nav-link {
+    color: var(--klynn-text-primary) !important;
+    font-weight: 500;
+}
+.nav-link {
+    color: var(--text-secondary); /* Uses generic text-secondary now */
+    transition: color 0.2s ease;
+}
+.nav-link:hover {
+    color: var(--text-primary); /* Uses generic text-primary now */
+}
+.navbar-klynn .nav-link.active {
+    color: var(--primary-blue) !important; 
+    font-weight: 700;
+}
+
+/* Icon Section (General) */
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--klynn-gradient-end);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 8px rgba(0, 208, 255, 0.6);
+}
+
+/* Style for the "Why We Built Klynn" text blocks (first image) */
+.reason-block h5 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+.reason-icon {
+    font-size: 2rem;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
+/* --- ADMIN DASHBOARD SPECIFIC STYLES --- */
+
+/* Admin Card Styles (Dashboard page) */
+.admin-card {
+    background-color: var(--admin-card-bg);
+    border: 1px solid var(--admin-border-color);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+    box-shadow: var(--shadow-subtle);
+}
+.admin-card:hover {
+    border-color: var(--primary-blue);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 122, 255, 0.2);
+    text-decoration: none;
+    color: var(--klynn-text-primary);
+}
+.admin-card i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+.admin-card h3 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.admin-card p {
+    color: var(--klynn-text-secondary);
+}
+
+/* Section Heading (Moved from inline CSS) */
+.section-heading {
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Tab Buttons (Moved from inline CSS) */
+.btn-tab {
+    background-color: var(--admin-card-bg);
+    color: var(--klynn-text-secondary);
+    border: 1px solid var(--admin-border-color);
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    min-width: 180px;
+}
+.btn-tab.active, .btn-tab:hover {
+    color: var(--klynn-text-primary);
+    border-color: var(--primary-blue);
+    background-color: rgba(30, 30, 35, 0.8);
+    box-shadow: 0 0 8px rgba(0, 122, 255, 0.2);
+}
+.btn-tab.active {
+    border-width: 2px;
+    box-shadow: 0 0 12px rgba(0, 122, 255, 0.4);
+}
+
+/* Data Table Styling (Logs Page & Account Management) */
+.table-admin {
+    background-color: var(--admin-card-bg); /* Use defined admin card background */
+    border-radius: 12px;
+    overflow: hidden; 
+    box-shadow: var(--shadow-subtle);
+    border: 1px solid var(--admin-border-color); /* Use defined admin border */
+}
+.table-admin thead {
+    background-color: rgba(30, 30, 35, 0.9);
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+.table-admin th, .table-admin td {
+    border-color: var(--admin-border-color);
+    vertical-align: middle;
+    padding: 15px;
+}
+.table-admin tbody tr:hover {
+    background-color: rgba(40, 40, 50, 0.9);
+}
+.table-admin .btn {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+/* Form Controls (Logs Page) */
+.form-control-dark, .form-select-dark {
+    background-color: var(--input-bg);
+    border: 1px solid var(--admin-border-color);
+    color: var(--klynn-text-primary); /* Use general text primary */
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+}
+.form-control-dark:focus, .form-select-dark:focus {
+    background-color: var(--input-bg);
+    color: var(--klynn-text-primary);
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.25rem rgba(0, 122, 255, 0.25);
+}
+.form-control-dark::placeholder {
+    color: var(--klynn-text-secondary); /* Use general text secondary */
+}
+/* Select arrow for dark theme */
+.form-select-dark {
+    /* Use a lighter color for the SVG arrow in the dark theme */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23AAAAAA' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+/* Ensure option text is visible on dark background */
+.form-select-dark option {
+    background-color: var(--input-bg);
+    color: var(--klynn-text-primary);
+}
+
+/* --- SYSTEM STATUS PAGE SPECIFIC STYLES (New) --- */
+
+/* Status Card Styles */
+.status-card {
+    background-color: var(--card-bg); /* Uses generic card-bg */
+    border: 1px solid var(--border-color); /* Uses generic border-color */
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    height: 100%;
+    box-shadow: var(--shadow-subtle);
+}
+.status-card:hover {
+    border-color: var(--gradient-start); /* Uses generic gradient-start */
+}
+.status-card h4 {
+    color: var(--text-secondary); /* Uses generic text-secondary */
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.status-card .value {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+/* Service Health Section */
+.service-list {
+    background-color: var(--card-bg); /* Uses generic card-bg */
+    border-radius: 12px;
+    border: 1px solid var(--border-color); /* Uses generic border-color */
+    padding: 20px 30px;
+    box-shadow: var(--shadow-subtle);
+}
+.service-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color); /* Uses generic border-color */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.service-item:last-child {
+    border-bottom: none;
+}
+
+.status-badge {
+    font-weight: 600;
+    padding: 0.5em 0.8em;
+    border-radius: 6px;
+}
+.status-ok { background-color: #1abc9c; color: #fff; }
+.status-warn { background-color: #f39c12; color: #000; }
+.status-down { background-color: #e74c3c; color: #fff; }
+
+/* Animated Sections (Used on Status Page) */
+.animated-section {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideInUp 0.8s ease-out forwards;
+}
+
+@keyframes slideInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Message Box (Moved from inline CSS) */
+#messageBox {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1060;
+    min-width: 300px;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: rgba(30, 30, 40, 0.95);
+    color: var(--klynn-text-primary);
+    border: 1px solid var(--primary-blue);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+}
+#messageBox.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}

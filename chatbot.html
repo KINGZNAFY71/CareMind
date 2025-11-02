@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareMind - AI Well-being Chat</title>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="images/caremind.jpg">
+    <!-- Bootstrap and Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Navigation Bar (Sleek Frosted Glass) -->
+    <nav class="navbar navbar-expand-lg navbar-klynn fixed-top shadow-sm">
+        <div class="container-fluid">
+            <!-- Navbar Brand: Applied text-gradient -->
+            <a class="navbar-brand fw-bold text-gradient" href="home.html">
+                <i class="fas fa-heartbeat me-2 text-danger"></i> CareMind
+            </a>
+            <button class="navbar-toggler neon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <!-- Corrected toggler icon -->
+                <span class="navbar-white toggler-icon">
+                    <i class="fas fa-bars" style="color: var(--primary-blue);"></i>
+                </span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="care.html"><i class="fas fa-heartbeat me-1"></i> Mental Care</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="supporthome.html"><i class="fas fa-users me-1"></i> Support Hub</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="chatbot.html"><i class="fas fa-atom me-1"></i> Alia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="training.html"><i class="fas fa-seedling  me-1"></i> Training & Resources</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt me-1"></i> Log Out</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-5">
+        <!-- Main Title and Focus Card (Animated) -->
+        <header class="main-content-header text-center">
+            <h2 class="mb-4 text-gradient pb-2 fw-bold">Chat with Alia</h2>
+            <p class="text-secondary mb-4">Your personalized AI companion for well-being support.</p>
+        </header>
+
+        <!-- Chatbot Wrapper - Styled as a Sleek Card -->
+        <div class="row justify-content-center main-content-header" style="animation-delay: 0.5s;">
+            <div class="col-12 col-lg-8">
+                <!-- Card: Used custom 'card' class for dark styling -->
+                <div class="card p-0 shadow-lg">
+                    <!-- Chatling Embed Container -->
+                    <div id="chtl-inline-bot" style="width: 100%; height: 500px;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 4. Footer: Sleek dark theme footer -->
+    <footer class="text-center mt-5">
+        <div class="container">
+            <p class="mb-0 small">&copy; 2025 CareMind App. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chatling Embed Script (Unchanged from original) -->
+    <script> 
+        // IMPORTANT: Use your correct Chatbot ID here.
+        window.chtlConfig = { 
+            chatbotId: "5218811327", 
+            display: "page_inline" 
+        } 
+    </script>
+    <!-- The div element is now inside the card structure, and the script handles the embed -->
+    <script async data-id="5218811327" data-display="page_inline" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
+
+</body>
+</html>

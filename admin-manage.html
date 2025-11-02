@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareMind - Admin Portal</title>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap and Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="admin-style.css">   
+    <!-- Custom Sleek CSS for Apple-like Aesthetic -->
+
+    <!-- Removed Firebase Imports and setup for hardcoding data -->
+</head>
+<body>
+    <script>
+        // --- Mock Data for Prototype ---
+
+        const mockDoctors = [
+            { id: 'doc-0001', name: 'Dr. Azaliza Zainal', email: 'Azaliza.z@unikl.edu.my', status: 'Active' },
+            { id: 'doc-0002', name: 'Dr. Suraya Binti Ali', email: 'suraya.a@unikl.edu.my', status: 'Active' },
+            { id: 'doc-0003', name: 'Dr. Khairul Nizam', email: 'khairul.n@unikl.edu.my', status: 'Pending' },
+            { id: 'doc-0004', name: 'Dr. Norliza Musa', email: 'norliza.m@unikl.edu.my', status: 'Active' },
+            { id: 'doc-0005', name: 'Dr. Hafizah Salleh', email: 'hafizah.s@unikl.edu.my', status: 'Inactive' },
+            { id: 'doc-0006', name: 'Dr. Benjamin Tan', email: 'benjamin.t@unikl.edu.my', status: 'Active' },
+            { id: 'doc-0007', name: 'Dr. Kavitha Devi', email: 'kavitha.d@unikl.edu.my', status: 'Pending' },
+            { id: 'doc-0008', name: 'Dr. Wan Zulkifli', email: 'wan.z@unikl.edu.my', status: 'Active' },
+            { id: 'doc-0009', name: 'Dr. Siti Aishah', email: 'siti.a@unikl.edu.my', status: 'Active' },
+            { id: 'doc-0010', name: 'Dr. Muthu Kumaran', email: 'muthu.k@unikl.edu.my', status: 'Inactive' },
+        ]; // 10 Doctors
+
+        const mockUsers = [
+            { id: 'user-2001', name: 'Caregiver Nurul Huda', email: 'nurul.h@s.unikl.edu.my', status: 'Active' },
+        { id: 'user-2002', name: 'Caregiver Adam Harith', email: 'adam.h@s.unikl.edu.my', status: 'Inactive' },
+            { id: 'user-2003', name: 'Caregiver Syahmi Bin Zaki', email: 'syahmi.z@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2004', name: 'Caregiver Aina Syakirah', email: 'aina.s@s.unikl.edu.my', status: 'Suspended' },
+            { id: 'user-2005', name: 'Caregiver Faris Muqri', email: 'faris.m@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2006', name: 'Caregiver Intan Maisara', email: 'intan.m@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2007', name: 'Caregiver Izzat Nazmi', email: 'izzat.n@s.unikl.edu.my', status: 'Inactive' },
+            { id: 'user-2008', name: 'Caregiver Qistina Balqis', email: 'qistina.b@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2009', name: 'Caregiver Rizal Hakim', email: 'rizal.h@s.unikl.edu.my', status: 'Suspended' },
+            { id: 'user-2010', name: 'Caregiver Sara Natasha', email: 'sara.n@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2011', name: 'Caregiver Luqman Arif', email: 'luqman.a@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2012', name: 'Caregiver Hajar Fauziah', email: 'hajar.f@s.unikl.edu.my', status: 'Inactive' },
+            { id: 'user-2013', name: 'Caregiver Danish Iman', email: 'danish.i@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2014', name: 'Caregiver Yasmin Rania', email: 'yasmin.r@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2015', name: 'Caregiver Azman Haikal', email: 'azman.h@s.unikl.edu.my', status: 'Suspended' },
+            { id: 'user-2016', name: 'Caregiver Sofia Azhar', email: 'sofia.a@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2017', name: 'Caregiver Hairi Roslan', email: 'hairi.r@s.unikl.edu.my', status: 'Inactive' },
+            { id: 'user-2018', name: 'Caregiver Melisa Laila', email: 'melisa.l@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2019', name: 'Caregiver Nazmi Afiq', email: 'nazmi.a@s.unikl.edu.my', status: 'Active' },
+            { id: 'user-2020', name: 'Caregiver Amira Husna', email: 'amira.h@s.unikl.edu.my', status: 'Suspended' },
+        ];
+
+        // --- NEW MOCK ADMIN DATA ---
+        const mockAdmins = [
+            { id: 'adm-001', name: 'Admin Hanafi Kadir', email: 'hansolo@caremind.admin', status: 'Active' },
+            { id: 'adm-002', name: 'Admin Suraya Mohamad', email: 'surayaf@caremind.admin', status: 'Active' },
+            { id: 'adm-003', name: 'Admin Zaki Halim', email: 'zakihalim@caremind.admin', status: 'Inactive' },
+            { id: 'adm-004', name: 'Admin samsudin ali', email: 'sam@caremind.admin', status: 'Active' },
+            { id: 'adm-005', name: 'Admin qistina', email: 'qis11@caremind.admin', status: 'Suspended' },
+        ]; // 5 Admins
+
+
+        // Custom message box function (Reused)
+        function showMessage(message, duration = 3000) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            messageBox.classList.add('show');
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, duration);
+        }
+
+        // Render Table Function (Adjusted for hardcoded data)
+        function renderTable(tableBodyId, data, type) {
+            const tableBody = document.getElementById(tableBodyId);
+            if (!tableBody) return;
+            tableBody.innerHTML = '';
+
+            if (data.length === 0) {
+                // Use a more descriptive string for the type in the message
+                const typeLabel = type.charAt(0).toUpperCase() + type.slice(1) + (type === 'caregiver' ? ' accounts' : 's');
+                tableBody.innerHTML = `<tr><td colspan="5" class="text-center text-secondary py-4">No ${typeLabel} found.</td></tr>`;
+                return;
+            }
+
+            data.forEach((item) => {
+                const row = document.createElement('tr');
+                const name = item.name || 'N/A';
+                const email = item.email || 'N/A';
+                const status = item.status || 'Active';
+                
+                let badgeClass = 'bg-secondary';
+                if (status === 'Active') badgeClass = 'bg-success';
+                else if (status === 'Pending') badgeClass = 'bg-warning text-dark';
+                else if (status === 'Inactive' || status === 'Suspended') badgeClass = 'bg-danger';
+
+                row.innerHTML = `
+                    <td><code class="text-secondary">${item.id}</code></td>
+                    <td>${name}</td>
+                    <td>${email}</td>
+                    <td><span class="badge ${badgeClass}">${status}</span></td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-info me-2" onclick="handleAction('edit', '${type}', '${item.id}', '${name}')"><i class="fas fa-edit"></i> Edit</button>
+                        <button class="btn btn-sm btn-danger" onclick="handleAction('delete', '${type}', '${item.id}', '${name}')"><i class="fas fa-trash-alt"></i> Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Global Action Handler (Conceptual CRUD operations)
+        window.handleAction = function(action, type, id, name) {
+            // Since this is a hardcoded prototype, the action is only conceptual
+            if (action === 'add') {
+                showMessage(`Conceptual: Preparing to add new ${type}. (Add form would launch here)`);
+            } else if (action === 'edit') {
+                showMessage(`Conceptual: Editing ${type} ID ${id} (${name}). (Edit form would launch here)`);
+            } else if (action === 'delete') {
+                // In a real app, this would require a confirmation modal.
+                // For the prototype, we just simulate the deletion feedback:
+                showMessage(`Conceptual: Deleting ${type} ID ${id} (${name}). (Record would be removed from the database)`);
+            }
+        };
+
+        // Initialization Function (Called on DOM Load)
+        function initAdminDashboard() {
+            // Render the hardcoded data immediately
+            renderTable('userTableBody', mockUsers, 'caregiver'); // Changed 'user' to 'caregiver' for better mock messages
+            renderTable('doctorTableBody', mockDoctors, 'doctor');
+            renderTable('adminTableBody', mockAdmins, 'admin'); // RENDER ADMINS
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab Switching Logic
+            const tabButtons = document.querySelectorAll('.btn-tab');
+            const adminContents = document.querySelectorAll('.admin-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const target = this.dataset.target;
+
+                    // Deactivate all buttons and content
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    adminContents.forEach(content => content.style.display = 'none');
+
+                    // Activate the clicked button and content
+                    this.classList.add('active');
+                    document.getElementById(target + 'Content').style.display = 'block';
+                });
+            });
+
+            // Initial setup: activate the first tab (Users) and load data
+            if (tabButtons.length > 0) {
+                tabButtons[0].click();
+            }
+
+            // Load the mock data
+            initAdminDashboard();
+        });
+    </script>
+
+        <nav class="navbar navbar-klynn sticky-top shadow-sm navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand text-gradient fw-bold" href="admin-dashboard.html">
+                <i class="fas fa-shield-alt me-2 text-warning"></i> CareMind | Admin Dashboard
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAdmin" aria-controls="navbarNavAdmin" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-white toggler-icon">
+                    <i class="fas fa-bars" style="color: var(--primary-blue);"></i>
+                </span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNavAdmin">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0"> 
+                    <li class="nav-item d-lg-none">
+                        <span class="nav-link text-secondary fw-bold border-bottom pb-2 mb-2 d-inline-block w-100">Admin Menu</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-dashboard.html
+                        "><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-logs.html"><i class="fas fa-history me-1"></i> Audit Logs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-status.html"><i class="fas fa-heartbeat me-1"></i> System Status</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="admin-manage.html"><i class="fas fa-user me-1"></i> Manage Account</a>
+                    </li>
+                    <li class="nav-item border-start border-secondary ms-lg-3 ps-lg-3">
+                        <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt me-1"></i> Log Out</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Message Box (Replaces alert/confirm) -->
+    <div id="messageBox" role="alert"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="container py-5">
+        <header class="text-center mb-5 animated-section">
+            <h1 class="mb-3 text-gradient fw-bold display-5">Account Management Center</h1>
+            <p class="text-secondary lead">Oversee and manage all caregiver, medical personnel, and administrative accounts.</p>
+        </header>
+
+        <!-- Tab Controls - Added flex-wrap for mobile responsiveness -->
+        <section class="animated-section mb-5" style="animation-delay: 0.2s;">
+            <div class="d-flex justify-content-center flex-wrap">
+                <button class="btn btn-tab me-3 mb-2" data-target="users">
+                    <i class="fas fa-user me-2"></i> Manage Caregivers
+                </button>
+                <button class="btn btn-tab me-3 mb-2" data-target="doctors">
+                    <i class="fas fa-user-md me-2"></i> Manage Doctors
+                </button>
+                <!-- NEW ADMIN TAB BUTTON -->
+                <button class="btn btn-tab mb-2" data-target="admins">
+                    <i class="fas fa-lock me-2"></i> Manage Admins
+                </button>
+            </div>
+        </section>
+
+        <!-- Caregiver Management Content -->
+        <section id="usersContent" class="admin-content animated-section" style="animation-delay: 0.4s;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-white h4 mb-0">Caregiver Accounts</h2>
+                <button class="btn btn-klynn-gradient" onclick="handleAction('add', 'caregiver', null, null)">
+                    <i class="fas fa-plus me-1"></i> Add New Caregiver
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-dark table-striped table-borderless table-admin">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <!-- Caregiver data will be inserted here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Doctor Management Content -->
+        <section id="doctorsContent" class="admin-content animated-section" style="animation-delay: 0.4s; display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-white h4 mb-0">Doctor Accounts</h2>
+                <button class="btn btn-klynn-gradient" onclick="handleAction('add', 'doctor', null, null)">
+                    <i class="fas fa-plus me-1"></i> Add New Doctor
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-dark table-striped table-borderless table-admin">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doctorTableBody">
+                        <!-- Doctor data will be inserted here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- NEW ADMIN MANAGEMENT CONTENT -->
+        <section id="adminsContent" class="admin-content animated-section" style="animation-delay: 0.6s; display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-white h4 mb-0">Administrator Accounts</h2>
+                <button class="btn btn-klynn-gradient" onclick="handleAction('add', 'admin', null, null)">
+                    <i class="fas fa-plus me-1"></i> Add New Admin
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-dark table-striped table-borderless table-admin">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                        <!-- Admin data will be inserted here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 py-4">
+        <div class="container">
+            <p class="mb-0 small">&copy; 2025 CareMind App. Administrator Tools.</p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareMind - Home</title>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="images/caremind.jpg">
+    <!-- Bootstrap and Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-klynn fixed-top shadow-sm">
+        <div class="container-fluid">
+            <!-- Navbar Brand: Applied text-gradient -->
+            <a class="navbar-brand fw-bold text-gradient" href="home.html">
+                <i class="fas fa-heartbeat me-2 text-danger"></i> CareMind</i>
+            </a>
+            <span class="navbar-text d-none d-lg-inline me-3">Welcome Caregiver!</span>
+            <button class="navbar-toggler neon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-white toggler-icon">
+                    <i class="fas fa-bars" style="color: var(--primary-blue);"></i>
+                </span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="home.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="care.html"><i class="fas fa-heartbeat me-1"></i> Mental Care</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="supporthome.html"><i class="fas fa-users me-1"></i> Support Hub</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="chatbot.html"><i class="fas fa-atom me-1"></i> Alia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="training.html"><i class="fas fa-book-open me-1"></i> Training & Resources</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt me-1"></i> Log Out</a>
+                    </li>
+                </ul>
+            </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-5">
+        <!-- 2. Header Block with Integrated Mood Tracker -->
+        <header class="p-5 rounded-3 shadow-lg mb-5 card hero-header">
+            <h2 class="display-5 fw-bold text-center text-gradient">Welcome to CareMind!</h2>
+            <p class="fs-4 text-center mb-4" style="color: var(--text-secondary);">A supportive space for your well-being.</p>
+            
+            <!-- Mood Tracker - Now centered under the main header -->
+            <div class="d-flex flex-column align-items-center">
+                <p class="small text-center mb-2" style="color: var(--text-secondary); opacity: 0.8;">How are you feeling right now?</p>
+                <div class="emotion-selection">
+                    <button class="emotion-btn" data-mood="1" title="Very Stressed / Sad">😔</button>
+                    <button class="emotion-btn" data-mood="2" title="Stressed / Meh">🙁</button>
+                    <button class="emotion-btn" data-mood="3" title="Neutral / Okay">😐</button>
+                    <button class="emotion-btn" data-mood="4" title="Good / Calm">🙂</button>
+                    <button class="emotion-btn" data-mood="5" title="Great / Happy">😊</button>
+                </div>
+                <p id="mood-message" class="small text-warning mt-3 mb-0">Select your mood for today.</p>
+            </div>
+            <!-- End Mood Tracker -->
+
+        </header>
+
+        <div class="row g-4">
+            <!-- 3. Feature Cards: Sleek hover effect and staggered entrance animation applied to wrappers -->
+            
+            <div class="col-md-6 col-lg-4 feature-card-wrapper">
+                <a href="care.html" class="text-decoration-none">
+                    <div class="card text-center h-100 p-3">
+                        <div class="card-body">
+                            <!-- Icon and text colors inherit from custom CSS -->
+                            <i class="fas fa-brain fa-3x feature-icon mb-3"></i>
+                            <h5 class="card-title fw-bold" style="color: var(--text-primary);">My Care Plan</h5>
+                            <p class="card-text small" style="color: var(--text-secondary);">View your personalized mental health resources and tasks.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 feature-card-wrapper">
+                <a href="supporthome.html" class="text-decoration-none">
+                    <div class="card text-center h-100 p-3">
+                        <div class="card-body">
+                            <i class="fas fa-comments fa-3x feature-icon mb-3"></i>
+                            <h5 class="card-title fw-bold" style="color: var(--text-primary);">Social Support</h5>
+                            <p class="card-text small" style="color: var(--text-secondary);">Connect with other caregivers for shared advice and support.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-4 feature-card-wrapper">
+                <a href="chatbot.html" class="text-decoration-none">
+                    <div class="card text-center h-100 p-3">
+                        <div class="card-body">
+                            <i class="fas fa-atom fa-3x feature-icon mb-3"></i>
+                            <h5 class="card-title fw-bold" style="color: var(--text-primary);">Talk With Alia</h5>
+                            <p class="card-text small" style="color: var(--text-secondary);">Have a chat with our AI companion!</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-4 feature-card-wrapper">
+                <a href="training.html" class="text-decoration-none">
+                    <div class="card text-center h-100 p-3">
+                        <div class="card-body">
+                            <i class="fas fa-seedling fa-3x feature-icon mb-3"></i>
+                            <h5 class="card-title fw-bold" style="color: var(--text-primary);">Training And Resources</h5>
+                            <p class="card-text small" style="color: var(--text-secondary);">Recommended tips and tricks from professionals</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- 4. Footer: Sleek dark theme footer -->
+    <footer class="text-center mt-5">
+        <div class="container">
+            <p class="mb-0 small">&copy; 2025 CareMind App. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- FIREBASE AND MOOD TRACKER LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- GLOBAL CONFIGURATION (MANDATORY) ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        if (firebaseConfig && Object.keys(firebaseConfig).length > 0) {
+            // Initialize Firebase services
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            const auth = getAuth(app);
+            setLogLevel('Debug'); // Enable debug logging for Firestore
+
+            let currentUserId = null;
+            
+            // The storageKey variable is modified to store only the mood key name for the original functions to work
+            // The actual document path is constructed separately.
+            const storageKey = 'mood'; 
+
+            // --- ORIGINAL FUNCTION (DO NOT CHANGE) ---
+            /**
+             * Generates a unique key string for the daily entry. 
+             * This key is now used as the Firestore Document ID.
+             */
+            const getDailyKey = () => new Date().toDateString();
+
+            // --- ORIGINAL FUNCTION (DO NOT CHANGE) ---
+            /**
+             * Updates the UI based on the stored mood for the day.
+             * @param {string | null} selectedMoodValue - The mood value (1-5) or null.
+             */
+            function updateUI(selectedMoodValue) {
+                const moodButtons = document.querySelectorAll('.emotion-btn');
+                const moodMessage = document.getElementById('mood-message');
+
+                // Remove 'selected' class from all buttons
+                moodButtons.forEach(btn => btn.classList.remove('selected'));
+                
+                if (selectedMoodValue) {
+                    const selectedBtn = document.querySelector(`.emotion-btn[data-mood="${selectedMoodValue}"]`);
+                    if (selectedBtn) {
+                        selectedBtn.classList.add('selected');
+                    }
+
+                    let message;
+                    switch (selectedMoodValue) {
+                        case '1':
+                            message = "Acknowledging your stress is the first step. Take a deep breath.";
+                            break;
+                        case '2':
+                            message = "It's okay to feel 'meh'. We're here for you.";
+                            break;
+                        case '3':
+                            message = "Feeling neutral. Keep an eye on your energy levels.";
+                            break;
+                        case '4':
+                            message = "That's great! Keep up the good self-care.";
+                            break;
+                        case '5':
+                            message = "Wonderful! Enjoy this moment of happiness.";
+                            break;
+                        default:
+                            message = "Mood recorded.";
+                    }
+                    moodMessage.textContent = message;
+                    moodMessage.style.color = 'var(--text-primary)'; // Use primary text color for feedback
+                } else {
+                    moodMessage.textContent = "Select your mood for today.";
+                    moodMessage.style.color = 'var(--text-secondary)';
+                }
+            }
+            // --- END ORIGINAL FUNCTIONS ---
+
+            
+            /**
+             * Handles Firebase Authentication and loads/sets up mood listener.
+             */
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    currentUserId = user.uid;
+                } else {
+                    // Sign in anonymously if no token or user is detected
+                    try {
+                        if (initialAuthToken) {
+                             await signInWithCustomToken(auth, initialAuthToken);
+                             currentUserId = auth.currentUser.uid;
+                        } else {
+                            const anonymousUser = await signInAnonymously(auth);
+                            currentUserId = anonymousUser.user.uid;
+                        }
+                    } catch (error) {
+                        console.error("Authentication failed:", error);
+                        // Fallback to a random ID for unauthenticated use (though not secure for real data)
+                        currentUserId = crypto.randomUUID(); 
+                    }
+                }
+
+                // If we have a user ID, proceed with Firestore operations
+                if (currentUserId) {
+                    const todayDocId = getDailyKey();
+                    const moodDocRef = doc(db, 'artifacts', appId, 'users', currentUserId, 'daily_moods', todayDocId);
+
+                    // 1. Initial Load: Check if a mood is already saved for today
+                    try {
+                        const docSnap = await getDoc(moodDocRef);
+                        if (docSnap.exists()) {
+                            const data = docSnap.data();
+                            updateUI(data.mood || null);
+                            console.log("Loaded mood from Firestore:", data.mood);
+                        } else {
+                            updateUI(null); // No mood saved for today
+                            console.log("No mood found for today. User ID:", currentUserId);
+                        }
+                    } catch (error) {
+                        console.error("Error loading mood from Firestore:", error);
+                        updateUI(null);
+                    }
+
+                    // 2. Setup Click Listener for Saving Mood
+                    const moodButtons = document.querySelectorAll('.emotion-btn');
+
+                    moodButtons.forEach(button => {
+                        button.addEventListener('click', async (event) => {
+                            const moodValue = event.currentTarget.getAttribute('data-mood');
+                            
+                            // Data structure to save
+                            const moodData = {
+                                mood: moodValue,
+                                timestamp: new Date().toISOString()
+                            };
+                            
+                            try {
+                                // Use setDoc to overwrite or create the document for today
+                                await setDoc(moodDocRef, moodData, { merge: false });
+                                console.log("Mood successfully recorded to Firestore:", moodData);
+                                
+                                // Update the UI immediately after successful save
+                                updateUI(moodValue);
+                            } catch (error) {
+                                console.error("Error saving mood to Firestore:", error);
+                                // Fallback message
+                                document.getElementById('mood-message').textContent = "Error saving mood. Please try again.";
+                                document.getElementById('mood-message').style.color = 'red';
+                            }
+                        });
+                    });
+                }
+            });
+        } else {
+            // Fallback if Firebase config is missing
+             console.warn("Firebase configuration is missing. Cannot initialize database features.");
+             document.getElementById('mood-message').textContent = "Database features are offline.";
+             document.getElementById('mood-message').style.color = 'red';
+        }
+
+    </script>
+</body>
+</html>
